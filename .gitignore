@@ -1,2 +1,15 @@
-*.class
-*.DS_Store
+# Ignore macOS system files
+.DS_Store
+
+# Ignore all files without an extension (compiled C binaries)
+*
+!*.*
+!*/
+
+# Re-include standard extensionless files
+!Makefile
+!makefile
+!README
+!LICENSE
+!.gitignore
+
