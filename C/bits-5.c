@@ -14,11 +14,14 @@ int main()
 {
 	int a_positive = 37;
 	int a_negative = -37;
-
-	printf("a_positive = %d; %b; %b \n", a_positive, a_positive, a_positive >> 1);	
-	printf("a_negative = %d; %b; %b \n", a_negative, a_negative, a_negative >> 1);	
-
 	
+	printf("a_positive      = %32d\n", a_positive);	
+	printf("a_positive      = %32b\n", a_positive);	
+	printf("a_positive >> 1 = %32b\n", a_positive >> 1);	
+	printf("\n");	
+	printf("a_negative      = %32d\n", a_negative);	
+	printf("a_negative      = %32b\n", a_negative);	
+	printf("a_negative >> 1 = %32b\n", a_negative >> 1);	
 
 	return 0;
 }
