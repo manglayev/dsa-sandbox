@@ -19,7 +19,7 @@ Technical challenges in implementing using C:
  - Return to the point when the loop just started: work with the copy of the source and pattern; 
 */
 #include<stdio.h>
-int bitpat_search(int source, int pattern, int n)
+int bitpat_search(unsigned int source, unsigned int pattern, int n)
 {
 	printf("%32b\n", source);
 	printf("%32b\n", pattern);
@@ -49,7 +49,7 @@ int bitpat_search(int source, int pattern, int n)
 		{
 			printf("pattern next: %b; source next: %b\n", pattern_last_digit, source_latest_digit);
 			int i = 0;
-			while(pattern != 0)
+			while(pattern_copy_2 != 0)
 			{
 				pattern_copy_2 = pattern_copy_2 >> 1;
 				int pattern_next_digit = pattern_copy_2 & 1;
@@ -81,8 +81,8 @@ int bitpat_search(int source, int pattern, int n)
 
 int main()
 {
-	int source = 57844;
-	int pattern = 2;
+	unsigned int source = 57844;
+	unsigned int pattern = 2;
 	int length = 2;
 
 	int position = bitpat_search(source, pattern, length);
