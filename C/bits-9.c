@@ -23,14 +23,14 @@ int bitpat_search(unsigned int source, unsigned int pattern, int n)
 {
 	printf("%32b\n", source);
 	printf("%32b\n", pattern);
-	int source_copy_1 = source;
-	int source_copy_2 = source;
+	unsigned int source_copy_1 = source;
+	unsigned int source_copy_2 = source;
 	//finding max number of bits in machine
 	unsigned int a = ~0;
 	int start = 0;
 	int max_bits_in_machine = 0;
-	int pattern_last_digit = pattern & 1;
-	int pattern_copy_1 = pattern;
+	unsigned int pattern_last_digit = pattern & 1;
+	unsigned int pattern_copy_1 = pattern;
 	_Bool found = 0;
 	int position = -1;
 	while (a != 0)
@@ -43,8 +43,8 @@ int bitpat_search(unsigned int source, unsigned int pattern, int n)
 		}
 		max_bits_in_machine++;
 
-		int source_latest_digit = source_copy_2 & 1;
-		int pattern_copy_2 = pattern_copy_1;
+		unsigned int source_latest_digit = source_copy_2 & 1;
+		unsigned int pattern_copy_2 = pattern_copy_1;
 		if(found == 0 && source_latest_digit == pattern_last_digit)
 		{
 			printf("pattern next: %b; source next: %b\n", pattern_last_digit, source_latest_digit);
@@ -54,8 +54,8 @@ int bitpat_search(unsigned int source, unsigned int pattern, int n)
 				pattern_copy_2 = pattern_copy_2 >> 1;
 				int pattern_next_digit = pattern_copy_2 & 1;
 
-				int source_copy_3 = source_copy_2 >> i + 1;
-				int source_next_digit = source_copy_3 & 1;
+				unsigned int source_copy_3 = source_copy_2 >> i + 1;
+				unsigned int source_next_digit = source_copy_3 & 1;
 				
 				printf("pattern next: %b; source next: %b\n", pattern_next_digit, source_next_digit);
 
@@ -65,6 +65,7 @@ int bitpat_search(unsigned int source, unsigned int pattern, int n)
 					printf("found\n");
 					found = 1;
 					position = max_bits_in_machine;
+					break;
 				}
 				i++;
 			}
