@@ -48,8 +48,7 @@ int bitpat_search(unsigned int source, unsigned int pattern, int n)
 		if(found == 0 && source_latest_digit == pattern_last_digit)
 		{
 			printf("pattern next: %b; source next: %b\n", pattern_last_digit, source_latest_digit);
-			int i = 0;
-			while(pattern_copy_2 != 0)
+			for(int i = 0; i < n - 1; i++)
 			{
 				pattern_copy_2 = pattern_copy_2 >> 1;
 				int pattern_next_digit = pattern_copy_2 & 1;
@@ -60,14 +59,9 @@ int bitpat_search(unsigned int source, unsigned int pattern, int n)
 				printf("pattern next: %b; source next: %b\n", pattern_next_digit, source_next_digit);
 
 				if(source_next_digit != pattern_next_digit) break;
-				if(i == (n - 2))
-				{
-					printf("found\n");
-					found = 1;
-					position = max_bits_in_machine;
-					break;
-				}
-				i++;
+				printf("found\n");
+				found = 1;
+				position = max_bits_in_machine;
 			}
 		}
 		source_copy_2 = source_copy_2 >> 1;
@@ -83,8 +77,8 @@ int bitpat_search(unsigned int source, unsigned int pattern, int n)
 int main()
 {
 	unsigned int source = 57844;
-	unsigned int pattern = 2;
-	int length = 2;
+	unsigned int pattern = 5;
+	int length = 3;
 
 	int position = bitpat_search(source, pattern, length);
 
