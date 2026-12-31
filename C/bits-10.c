@@ -5,31 +5,51 @@ bitpat_get (x, 3, 5)
 extracts five bits starting with the fourth bit in from the left.*/
 #include<stdio.h>
 
-int bitpat_get(unsigned int source, int start, int count)
+unsigned int bitpat_get(unsigned int source, int start, int count)
 {
+	printf("%32b\n", source);
+	printf("%32d\n", start);
+	printf("%32d\n", count);
+
 	unsigned int a = ~0;
 	unsigned int source_copy_1 = source;
-	int counter = 0;
+	unsigned int source_copy_2 = source;
+	int max_bits_in_machine = 0;
 	int begin = 0;
 	while (a != 0)
 	{
 		a = a >> 1;
 		while(source_copy_1 != 0)
 		{
-			begin++;
 			source_copy_1 = source_copy_1 >> 1;
+			begin++;
 		}
 		max_bits_in_machine++;
-	
-	
 	}
-	return source;
+	if(begin - start < count)
+	{
+		printf("The length of the extract is out of range\n");
+		return source;
+	}
+	printf("max bits in machine: %d\n", max_bits_in_machine);
+	printf("bits in the given number: %d\n", begin);
+
+	printf("given number:%32b\n", source_copy_2);
+	source_copy_2 = source_copy_2 << ( (max_bits_in_machine - begin) + start );
+	printf("right shift:%32b\n", source_copy_2);
+	source_copy_2 = source_copy_2 >> ( (max_bits_in_machine - begin) + (begin - count) );
+	printf("left  shift:%32b\n", source_copy_2);
+	return source_copy_2;
 }
 
 int main()
 {
+	unsigned int source = 57844;
+	int start = 11;
+	int length = 3;
 	
-	
-	
+	int extract = bitpat_get(source, start, length);
+
+	printf("extract     %32b\n", extract);
 	return 0;
 }
